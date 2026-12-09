@@ -8,6 +8,7 @@ import gw.lang.reflect.IType;
 import gw.lang.reflect.TypeSystem;
 import gw.lang.parser.resources.ResourceKey;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,7 +32,8 @@ public class ParserOptions
   private IScriptPartId _partId;
   private boolean _throwawayProgram;
   private Object _ctxInferenceMgr;
-  private Set<ResourceKey> _ignoreWarnings = new HashSet<ResourceKey>();
+  private final Set<ResourceKey> _ignoreWarnings = new HashSet<>();
+  private Set<AstProcessorProvider> _astProcessorProviders = Set.of();
   private boolean _allowUses;
   private boolean _bAnon;
 
@@ -56,6 +58,15 @@ public class ParserOptions
   public ParserOptions withDefaultTypeUsesMap()
   {
     _typeUsesMap = TypeSystem.getDefaultTypeUsesMap().copy();
+    return this;
+  }
+
+  /**
+   * Note, the order of the providers is preserved; they are processed in the order they are passed in.
+   */
+  public ParserOptions withAstProcessorProviders( AstProcessorProvider... providers )
+  {
+    _astProcessorProviders = providers == null ? Set.of() : new LinkedHashSet<>( List.of( providers ) );
     return this;
   }
 
@@ -163,6 +174,11 @@ public class ParserOptions
   public IFileContext getFileContext()
   {
     return _fileContext;
+  }
+
+  public Set<AstProcessorProvider> getAstProcessorProviders()
+  {
+    return _astProcessorProviders;
   }
 
   public ITypeUsesMap getTypeUsesMap()

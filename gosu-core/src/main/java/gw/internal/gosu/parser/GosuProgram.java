@@ -5,6 +5,7 @@
 package gw.internal.gosu.parser;
 
 import gw.internal.gosu.parser.expressions.Identifier;
+import gw.lang.parser.AstProcessorProvider;
 import gw.lang.parser.ExternalSymbolMapForMap;
 import gw.lang.parser.IExpression;
 import gw.lang.parser.IParsedElement;
@@ -29,6 +30,7 @@ import java.lang.reflect.Modifier;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  */
@@ -43,6 +45,7 @@ public class GosuProgram extends GosuClass implements IGosuProgramInternal
   private boolean _bStatementsOnly;
   private IType _contextType;
   private ContextInferenceManager _ctxInferenceMgr;
+  private Set<AstProcessorProvider> _astProcessorProviders;
   private boolean _bParsingExecutableProgramStmts;
   private boolean _allowUses;
 
@@ -478,6 +481,17 @@ public class GosuProgram extends GosuClass implements IGosuProgramInternal
   public void setParsingExecutableProgramStatements( boolean b )
   {
     _bParsingExecutableProgramStmts = b;
+  }
+
+  @Override
+  public Set<AstProcessorProvider> getAstProcessorProviders()
+  {
+    return _astProcessorProviders == null ? Set.of() : _astProcessorProviders;
+  }
+  @Override
+  public void setAstProcessorProviders( Set<AstProcessorProvider> astProcessorProviders )
+  {
+    _astProcessorProviders = astProcessorProviders;
   }
 
   @Override
