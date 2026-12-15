@@ -320,7 +320,8 @@ public abstract class ParseIssue extends Exception implements IParseIssue
 
   public int getColumn()
   {
-    return getTokenColumn();
+    Integer tokenColumn = getTokenColumn();
+    return tokenColumn == null ? -1 : tokenColumn;
   }
 
   /**
