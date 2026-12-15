@@ -117,6 +117,30 @@ public class CommandLineOptions
     return _maxerrs;
   }
 
+
+  @Parameter(names = "-par-factor", description = "Enable parallel compilation with the given parallelization factor", validateWith = PositiveInteger.class)
+  private int _parfactor = 1;
+
+  /**
+   * @return Parallelization factor for parallel compilation. Defaults to 1, i.e. no parallel compilation.
+   */
+  public int getParFactor()
+  {
+    return _parfactor;
+  }
+
+  @Parameter(names = "-min-par-files", description = "Minimum number of files to enable parallel compilation, it needs -par-factor set to > 1", validateWith = PositiveInteger.class)
+  private int _min_par_files = 200;
+
+  /**
+   * @return The number of source files a compilation must exceed to run in parallel when -par-factor is greater
+   * than 1. Defaults to 200.
+   */
+  public int getMinParFiles()
+  {
+    return _min_par_files;
+  }
+
   @Parameter(names = "-maxwarns", description = "Set the maximum number of warnings to print", validateWith = PositiveInteger.class)
   private int _maxwarns = Integer.MAX_VALUE;
 

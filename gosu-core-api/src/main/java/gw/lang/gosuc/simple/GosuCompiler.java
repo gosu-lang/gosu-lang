@@ -283,6 +283,7 @@ public class GosuCompiler implements IGosuCompiler
         }
       }
       _incrementalManager.updateDependencyFile( typeFqcnsToCompile, effectivelyRemoved );
+      System.out.println( "Number of compiled files: " + sourceFilesCompiled.size() );
     }
     return thresholdExceeded;
   }
@@ -315,6 +316,10 @@ public class GosuCompiler implements IGosuCompiler
       thresholdExceeded = compileJavaSources( options, driver, javaFiles );
     }
 
+    if( !driver.hasErrors() && !thresholdExceeded )
+    {
+      System.out.println( "Number of compiled files: " + sourceFiles.size() );
+    }
     return thresholdExceeded;
   }
 
